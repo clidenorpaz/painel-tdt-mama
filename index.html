@@ -1030,41 +1030,31 @@ new Chart(document.getElementById('chartStage'), {
   }
 });
 
-// ─── MODALITY DISTRIBUTION DOUGHNUT ──────────────────
+// ─── MODALITY DISTRIBUTION BAR ────────────────────────
 new Chart(document.getElementById('chartModalityDist'), {
-  type: 'doughnut',
+  type: 'bar',
   data: {
-    labels: ['Quimioterapia', 'Cirurgia', 'Radioterapia', 'QT+RT'],
+    labels: ['Quimioterapia', 'Cirurgia', 'Radioterapia', 'QT + RT'],
     datasets: [{
+      label: '% de casos',
       data: [78.03, 14.14, 7.64, 0.19],
       backgroundColor: ['#1a8fa1','#5ec96a','#d44d6e','#e6a817'],
-      borderColor: '#132338', borderWidth: 3,
-      hoverOffset: 10
+      borderRadius: 6, borderSkipped: false
     }]
   },
   options: {
-    cutout: '58%',
-    layout: { padding: 8 },
+    indexAxis: 'y',
     plugins: {
-      legend: {
-        position: 'right',
-        labels: {
-          padding: 16, boxWidth: 13, boxHeight: 13,
-          font: { size: 12 },
-          color: '#8ba0bb',
-          generateLabels: (chart) => {
-            const data = chart.data;
-            return data.labels.map((label, i) => ({
-              text: `${label}  ${data.datasets[0].data[i].toFixed(2)}%`,
-              fillStyle: data.datasets[0].backgroundColor[i],
-              strokeStyle: '#132338',
-              lineWidth: 2,
-              index: i
-            }));
-          }
-        }
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => ` ${c.raw.toFixed(2)}%` } }
+    },
+    scales: {
+      x: {
+        max: 90,
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        ticks: { callback: v => v + '%' }
       },
-      tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw.toFixed(2)}%` } }
+      y: { grid: { display: false } }
     }
   }
 });
