@@ -579,7 +579,7 @@
     <div class="chart-card fade-in">
       <div class="chart-card-title">Distribuição das Modalidades de 1º Tratamento</div>
       <div class="chart-card-subtitle">% de casos · Brasil, 2013–2024</div>
-      <div class="chart-wrap" style="height:260px">
+      <div class="chart-wrap" style="height:260px;position:relative;">
         <canvas id="chartModalityDist"></canvas>
       </div>
     </div>
@@ -1034,22 +1034,37 @@ new Chart(document.getElementById('chartStage'), {
 new Chart(document.getElementById('chartModalityDist'), {
   type: 'doughnut',
   data: {
-    labels: ['Quimioterapia (78,03%)', 'Cirurgia (14,14%)', 'Radioterapia (7,64%)', 'QT+RT (0,19%)'],
+    labels: ['Quimioterapia', 'Cirurgia', 'Radioterapia', 'QT+RT'],
     datasets: [{
       data: [78.03, 14.14, 7.64, 0.19],
       backgroundColor: ['#1a8fa1','#5ec96a','#d44d6e','#e6a817'],
-      borderColor: '#0d1b2a', borderWidth: 3,
-      hoverOffset: 8
+      borderColor: '#132338', borderWidth: 3,
+      hoverOffset: 10
     }]
   },
   options: {
-    cutout: '62%',
+    cutout: '58%',
+    layout: { padding: 8 },
     plugins: {
       legend: {
-        position: 'bottom',
-        labels: { padding: 12, boxWidth: 12, font: { size: 11 } }
+        position: 'right',
+        labels: {
+          padding: 16, boxWidth: 13, boxHeight: 13,
+          font: { size: 12 },
+          color: '#8ba0bb',
+          generateLabels: (chart) => {
+            const data = chart.data;
+            return data.labels.map((label, i) => ({
+              text: `${label}  ${data.datasets[0].data[i].toFixed(2)}%`,
+              fillStyle: data.datasets[0].backgroundColor[i],
+              strokeStyle: '#132338',
+              lineWidth: 2,
+              index: i
+            }));
+          }
+        }
       },
-      tooltip: { callbacks: { label: c => ` ${c.raw.toFixed(2)}%` } }
+      tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw.toFixed(2)}%` } }
     }
   }
 });
